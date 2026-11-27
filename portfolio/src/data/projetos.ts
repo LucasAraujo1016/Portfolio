@@ -90,6 +90,31 @@ const projetos: Projeto[] = [
             "Trabalho em Equipe e Sincronia Multidisciplinar: Atuando nas duas pontas do projeto (front-end e back-end/IoT) aprendi a alinhar contratos de dados de forma clara para integração sem ruídos.",
             "Resiliência Técnica: Lidar com instabilidades de conexão e falhas em IoT solidificou minha capacidade de manter foco e produtividade sob pressão."
         ]
+    },
+    {
+        id: 1750539258449,
+        titulo: "API 2º semestre/2026",
+        subtitulo: "Planejamento de Cobertura de RF para Redes de Sensores - Tecsys",
+        semestre: "5º Semestre FATEC",
+        status: "Concluído",
+        cliente: "Tecsys",
+        descricao: "A Tecsys, empresa de telecomunicações e eletrônica com forte atuação no mercado B2B de utilities, precisa planejar a infraestrutura de comunicação por radiofrequência para o monitoramento de ativos de redes de distribuição de energia elétrica. O projeto propõe uma solução que utiliza dados geográficos da Base de Dados Geográfica da Distribuidora (BDGD/ANEEL), além de coordenadas importadas via CSV, em conjunto com parâmetros de cobertura de RF (frequência, potência, sensibilidade, altura dos equipamentos, distância e relevo do terreno) para propor a melhor combinação de gateways/ERBs, atendendo aos pontos de interesse com o mínimo de equipamentos. O sistema conta com motor de decisão com limite de gateways e priorização por criticidade, mapa interativo com manchas de cobertura, indicadores de resultado, comparação de cenários e persistência de projetos, tudo parametrizável e preparado para grandes volumes de dados e múltiplas distribuidoras.",
+        imagem: "API-5.png",
+        link: "https://github.com/Inception-Fatec/api-5",
+        tecnologias: ["Flutter", "Dart", "Java", "Spring Boot", "Python", "PostgreSQL/PostGIS", "Docker", "AWS"],
+        contribuicoes: [
+            "Desenvolvimento do ETL de geodados: pipeline em Python que lê a Base de Dados Geográfica da Distribuidora (BDGD/ANEEL) direto do .zip enviado pelo usuário, recorta a rede elétrica pelos municípios escolhidos e grava no PostGIS de forma idempotente, tratando chaves órfãs, geometrias inválidas e campos vazios.",
+            "Integração do ETL com o backend em Java (Spring Boot): endpoints de upload restritos ao perfil ADM, execução assíncrona do processo Python, acompanhamento do status e das etapas da carga e recuperação de jobs interrompidos por reinício do servidor.",
+            "Desenvolvimento do upload de pontos externos por CSV: endpoint multipart com validação de cabeçalho, coordenadas, papel do ponto (candidato, ponto a cobrir ou interesse) e duplicidades, retornando um resumo de linhas importadas e rejeitadas com o motivo de cada uma.",
+            "Robustez e infraestrutura do ETL: download de arquivos da ANEEL com retomada e novas tentativas, controle de concorrência entre cargas, configuração do banco herdada do backend.",
+        ],
+        hardSkills: "Java / Dart / Flutter / Docker / AWS: Realizo com auxílio. Next.js / Python / PostgreSQL / PostGIS: Realizo com autonomia.",
+        softSkills: [
+            "Pensamento Analítico e Resolução de Problemas: Trabalhar com arquivos de geodados de vários gigabytes, dados inconsistentes da BDGD e falhas de integração entre Java, Python e banco exigiu investigar a causa raiz de cada problema antes de corrigir.",
+            "Responsabilidade e Atenção à Qualidade: Como autor do ETL, validei cada correção com testes de ponta a ponta, cuidando para não quebrar o que a equipe já usava, e passei a escrever PRs com descrição e passo a passo de testes para o revisor.",
+            "Trabalho em Equipe e Alinhamento de Contratos: Ao ligar o ETL ao backend, ao front em Flutter e ao motor de decisão, alinhei formatos de dados e regras de negócio com os colegas de cada frente, além de revisar e testar PRs da equipe.",
+            "Resiliência Técnica: Cargas interrompidas, downloads que caíam no meio e retrabalho em tarefas reprovadas na revisão me ensinaram a manter o foco, aceitar feedback e entregar uma solução mais sólida a cada iteração.",
+       ]
     }
 ];
 

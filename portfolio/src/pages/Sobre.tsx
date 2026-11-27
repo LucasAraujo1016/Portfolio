@@ -1,5 +1,24 @@
 import competencias from '../data/competencias';
 
+const SKILLICONS_URL = 'https://skillicons.dev/icons';
+
+type GrupoProps = {
+  titulo: string;
+  icones: string[];
+};
+
+const GrupoCompetencias = ({ titulo, icones }: GrupoProps) => (
+  <div className="front_back">
+    <h4>{titulo}</h4>
+    <div style={{ padding: '1rem' }}>
+      <img
+        src={`${SKILLICONS_URL}?i=${icones.join(',')}&perline=6`}
+        alt={`Tecnologias de ${titulo}: ${icones.join(', ')}`}
+      />
+    </div>
+  </div>
+);
+
 const Sobre = () => {
   return (
     <main>
@@ -33,33 +52,8 @@ const Sobre = () => {
       <section className="copetencias">
         <h1>Competências técnicas</h1>
         <div className="copetencias1">
-          <div className="front_back">
-            <h4>Frontend</h4>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', padding: '1rem' }}>
-              {competencias.frontEnd.map((tecnologia: string) => (
-                <div className="icons" key={tecnologia}>
-                  <img
-                    src={`/statics/${tecnologia.toLowerCase()}.png`}
-                    alt={tecnologia}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="front_back">
-            <h4>Backend</h4>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', padding: '1rem' }}>
-              {competencias.backEnd.map((tecnologia: string) => (
-                <div className="icons" key={tecnologia}>
-                  <img
-                    src={`/statics/${tecnologia.toLowerCase()}.png`}
-                    alt={tecnologia}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
+          <GrupoCompetencias titulo="Frontend" icones={competencias.frontEnd} />
+          <GrupoCompetencias titulo="Backend" icones={competencias.backEnd} />
         </div>
       </section>
     </main>
